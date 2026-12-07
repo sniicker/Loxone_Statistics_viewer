@@ -1,0 +1,148 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>bitfux</title>
+  <link rel="icon" href="/favicon-32.png" type="image/png" sizes="32x32">
+  <link rel="icon" href="/favicon-16.png" type="image/png" sizes="16x16">
+  <link rel="stylesheet" href="/style.css">
+  <script defer src="/parser.js"></script>
+  <script defer src="/chart.js"></script>
+  <script defer src="/app.js"></script>
+</head>
+<body>
+  <header class="topbar">
+    <img class="brand-logo" src="/bitfux-logo.png" alt="bitfux">
+    <h1 class="header-title">CSV-Statistikviewer</h1>
+    <div class="header-actions">
+      <span id="save-status" class="save-status" role="status">Lokaler Speicher</span>
+      <button id="open-view" class="button view-button" type="button">Weiteren Tab öffnen</button>
+      <button id="exit-app" class="button exit-button" type="button" disabled>App beenden</button>
+    </div>
+  </header>
+  <main class="workspace">
+    <aside class="sidebar panel" aria-labelledby="series-title">
+      <div id="import-zone" class="import-zone">
+        <label for="import-files" class="upload-button"><span class="upload-icon" aria-hidden="true">↑</span> CSV-Dateien importieren</label>
+        <input id="import-files" class="file-input" type="file" accept=".csv,text/csv" multiple>
+        <p>Mehrfachauswahl oder Dateien hier ablegen</p>
+        <button id="clear" type="button" class="text-button clear-imports" hidden>Importe entfernen</button>
+      </div>
+      <div id="import-status" class="import-status" role="status" hidden></div>
+      <div class="sidebar-heading">
+        <h2 id="series-title">Messreihen</h2>
+        <span id="series-count" class="count">0</span>
+      </div>
+      <div class="series-tools">
+        <button id="select-all" type="button" class="text-button" disabled>Alle einblenden</button>
+        <button id="select-none" type="button" class="text-button" disabled>Alle ausblenden</button>
+      </div>
+      <p id="sidebar-empty" class="sidebar-empty">Die importierten Messreihen erscheinen hier.</p>
+      <ul id="series-list" class="series-list"></ul>
+      <div id="series-resize" class="series-resize" role="separator" aria-orientation="horizontal"
+           aria-label="Höhe der Messreihenliste" aria-controls="series-list"
+           title="Nach oben oder unten ziehen, um die Listenhöhe zu ändern" tabindex="0" hidden></div>
+      <section id="axis-settings" class="axis-settings" aria-labelledby="axes-title" hidden>
+        <h2 id="axes-title">Y-Achsen</h2>
+        <div class="axis-fields">
+          <label for="axis-unit">Einheit<select id="axis-unit"></select></label>
+          <label for="axis-side">Position
+            <select id="axis-side"><option value="left">Links</option><option value="right">Rechts</option></select>
+          </label>
+        </div>
+        <form id="axis-scale-form">
+          <label for="axis-mode">Skala
+            <select id="axis-mode"><option value="auto">Dynamisch</option><option value="fixed">Fest</option></select>
+          </label>
+          <div id="axis-limits" class="axis-limits" hidden>
+            <div class="axis-fields">
+              <label for="axis-min">Minimum<input id="axis-min" type="number" step="any" required disabled></label>
+              <label for="axis-max">Maximum<input id="axis-max" type="number" step="any" required disabled></label>
+            </div>
+            <button type="submit" class="button button-accent">Grenzen speichern</button>
+          </div>
+        </form>
+      </section>
+    </aside>
+    <div class="main-content">
+      <form id="filters" class="filters panel">
+        <div class="filter-heading">
+          <h2>Zeitraum</h2>
+          <p id="data-span">Noch keine Daten importiert</p>
+        </div>
+        <div class="range-fields">
+          <label for="range-from">Von<input id="range-from" type="datetime-local" step="1" required disabled></label>
+          <label for="range-to">Bis<input id="range-to" type="datetime-local" step="1" required disabled></label>
+        </div>
+        <div class="range-actions">
+          <button id="apply-range" class="button button-accent" type="submit" disabled>Anwenden</button>
+          <button id="reset-range" class="button" type="button" disabled>Gesamter Zeitraum</button>
+        </div>
+      </form>
+      <section class="chart-panel panel" aria-labelledby="chart-title">
+        <div class="chart-header">
+          <div>
+            <h2 id="chart-title">Zeitverlauf</h2>
+            <p id="chart-range">Warte auf CSV-Import</p>
+          </div>
+          <div class="chart-actions">
+            <button id="zoom-in" type="button" class="button icon-button" title="Hineinzoomen" aria-label="Hineinzoomen" disabled>+</button>
+            <button id="zoom-out" type="button" class="button icon-button" title="Herauszoomen" aria-label="Herauszoomen" disabled>−</button>
+          </div>
+        </div>
+        <div id="chart-surface" class="chart-surface">
+          <canvas id="chart-canvas" role="img" tabindex="0" aria-label="Zeitdiagramm der eingeblendeten Loxone-Messreihen"></canvas>
+          <div id="chart-empty" class="chart-empty">
+            <div class="empty-plot" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+            <strong id="empty-title">Noch keine Messreihen</strong>
+            <p id="empty-description">Importiere Loxone-CSV-Dateien, um den Zeitverlauf zu sehen.</p>
+          </div>
+          <div id="chart-tooltip" class="chart-tooltip" hidden></div>
+        </div>
+        <div id="chart-scroll" class="chart-scroll" hidden>
+          <label for="time-scroll">Zeitausschnitt verschieben</label>
+          <input id="time-scroll" type="range" min="0" max="0" step="1">
+        </div>
+        <p class="chart-help">Mausrad zum Zoomen · Zeitbereich aufziehen · Umschalt + Ziehen zum Verschieben</p>
+        <div class="table-wrap">
+          <table>
+            <caption>Messwerte im sichtbaren Zeitraum</caption>
+            <thead>
+              <tr><th scope="col">Messreihe</th><th scope="col">Min.</th><th scope="col">Max.</th><th scope="col">Median</th><th scope="col">Messpunkte</th></tr>
+            </thead>
+            <tbody id="stats-body"></tbody>
+          </table>
+          <p id="stats-empty" class="stats-empty">Die Kennzahlen erscheinen für eingeblendete Messreihen.</p>
+        </div>
+      </section>
+    </div>
+  </main>
+  <footer class="app-footer">
+    <p>© 2026 Bitfux e.U. · Software unter <a id="license-link" href="/LICENSE" aria-haspopup="dialog">MIT-Lizenz</a> · Bitfux-Logo mit gesonderter Nutzungserlaubnis</p>
+  </footer>
+  <dialog id="license-dialog" class="license-dialog" aria-labelledby="license-title">
+    <div class="license-header">
+      <h2 id="license-title">Lizenzinformationen</h2>
+      <button id="license-close" class="button" type="button" autofocus>Schließen</button>
+    </div>
+    <p id="license-status" class="license-status" role="status">Lizenztexte werden geladen …</p>
+    <div id="license-texts" class="license-content" role="region" aria-label="Lizenztexte" tabindex="0" hidden>
+      <section aria-label="Englischer MIT-Lizenztext">
+        <pre id="mit-license" lang="en"></pre>
+      </section>
+      <section aria-label="Deutsche Übersetzung der MIT-Lizenz">
+        <pre id="mit-license-de"></pre>
+      </section>
+      <section aria-labelledby="logo-license-title">
+        <h3 id="logo-license-title">Bitfux-Logo und App-Icons</h3>
+        <p id="logo-license"></p>
+      </section>
+      <section aria-labelledby="logo-license-title-en" lang="en">
+        <h3 id="logo-license-title-en">Bitfux logo and app icons</h3>
+        <p id="logo-license-en"></p>
+      </section>
+    </div>
+  </dialog>
+</body>
+</html>
