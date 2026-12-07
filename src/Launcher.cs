@@ -17,11 +17,14 @@ using System.Windows.Forms;
 [assembly: AssemblyTitle(Launcher.AppName)]
 [assembly: AssemblyProduct(Launcher.AppName)]
 [assembly: AssemblyDescription("Lokale Auswertung von Statistikexporten")]
-[assembly: AssemblyVersion("1.0.0.0")]
+[assembly: AssemblyVersion(Launcher.Version + ".0")]
+[assembly: AssemblyFileVersion(Launcher.Version + ".0")]
+[assembly: AssemblyInformationalVersion(Launcher.Version)]
 
 internal static class Launcher
 {
     internal const string AppName = "Bitfux CSV-Statistikviewer";
+    internal const string Version = "1.0.2";
     private const string AppKey = @"Local\LoxoneStatistik-42BCA5F1";
 
     [STAThread]
