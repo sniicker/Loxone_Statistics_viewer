@@ -40,6 +40,14 @@ Der Viewer speichert importierte Messreihen und Ansichtseinstellungen auf deinem
 
 Mit **App beenden** schließt du die Windows-Anwendung. Wenn du den letzten Viewer-Tab im Browser schließt, beendet sich die Anwendung nach etwa fünf Sekunden automatisch.
 
+## macOS
+
+Lade das ZIP aus dem [macOS-Release](https://github.com/sniicker/Loxone_Statistics_viewer/releases/tag/v1.0.2-macos) herunter, entpacke es und öffne die App im Finder.
+
+Die Universal-App ist für macOS 14 (Sonoma) und neuer auf Macs mit Apple-Chip oder Intel-Prozessor ausgelegt. Sie öffnet beim Start den Standardbrowser. **Speicherort öffnen** zeigt die lokalen Daten unter `~/Library/Application Support/Bitfux CSV-Statistikviewer` im Finder.
+
+Auf einem Mac mit .NET 10 SDK, Xcode Command Line Tools und Python 3 erstellt `bash build-macos.sh` das ZIP mit der App unter `outputs/macos`. Der Build ist ad hoc signiert. Für die öffentliche Verteilung ohne die entsprechende Gatekeeper-Warnung sind eine Developer-ID-Signatur und Apple-Notarisierung erforderlich.
+
 ## Lizenz
 
 Der Quellcode steht unter der [MIT-Lizenz](LICENSE). Für das [Bitfux-Logo und die App-Icons](LOGO-LICENSE.md) gilt eine gesonderte Nutzungserlaubnis.

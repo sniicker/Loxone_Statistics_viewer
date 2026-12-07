@@ -1,7 +1,6 @@
 using System;
 using System.Collections.Generic;
 using System.Diagnostics;
-using System.Drawing;
 using System.Globalization;
 using System.IO;
 using System.Net;
@@ -11,8 +10,13 @@ using System.Security.Cryptography;
 using System.Text;
 using System.Threading;
 using System.Threading.Tasks;
+#if BITFUX_MACOS
+using System.Text.Json;
+#else
+using System.Drawing;
 using System.Web.Script.Serialization;
 using System.Windows.Forms;
+#endif
 
 [assembly: AssemblyTitle(Launcher.AppName)]
 [assembly: AssemblyProduct(Launcher.AppName)]
@@ -21,10 +25,11 @@ using System.Windows.Forms;
 [assembly: AssemblyFileVersion(Launcher.Version + ".0")]
 [assembly: AssemblyInformationalVersion(Launcher.Version)]
 
-internal static class Launcher
+internal static partial class Launcher
 {
     internal const string AppName = "Bitfux CSV-Statistikviewer";
     internal const string Version = "1.0.2";
+#if !BITFUX_MACOS
     private const string AppKey = @"Local\LoxoneStatistik-42BCA5F1";
 
     [STAThread]
@@ -124,6 +129,7 @@ internal static class Launcher
                 AppName, MessageBoxButtons.OK, MessageBoxIcon.Information);
         }
     }
+#endif
 }
 
 internal sealed class LocalServer : IDisposable
@@ -449,6 +455,9 @@ internal sealed class LocalServer : IDisposable
     private void OpenStorageFolder()
     {
         Directory.CreateDirectory(stateDirectory);
+#if BITFUX_MACOS
+        Launcher.OpenInMac(stateDirectory);
+#else
         string explorer = Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.Windows), "explorer.exe");
         try
         {
@@ -460,6 +469,7 @@ internal sealed class LocalServer : IDisposable
         {
             throw new HttpError("500 Internal Server Error");
         }
+#endif
     }
 
     private static bool TryViewNumber(string path, string prefix, out int number)
@@ -727,6 +737,20 @@ internal sealed class LocalServer : IDisposable
 
     private static void ValidateJsonObject(byte[] data)
     {
+#if BITFUX_MACOS
+        try
+        {
+            using (var document = JsonDocument.Parse(data, new JsonDocumentOptions { MaxDepth = 32 }))
+            {
+                if (document.RootElement.ValueKind != JsonValueKind.Object)
+                    throw new HttpError("400 Bad Request");
+            }
+        }
+        catch (JsonException)
+        {
+            throw new HttpError("400 Bad Request");
+        }
+#else
         try
         {
             var serializer = new JavaScriptSerializer { MaxJsonLength = MaxStateBytes, RecursionLimit = 32 };
@@ -741,6 +765,7 @@ internal sealed class LocalServer : IDisposable
         {
             throw new HttpError("400 Bad Request");
         }
+#endif
     }
 
     private void TryError(Stream output, string status)
