@@ -35,6 +35,7 @@ button:disabled, input:disabled { cursor: default; opacity: .46; }
 .brand-logo { display: block; width: 130px; height: auto; }
 .header-title { margin: 0; font-size: clamp(1.05rem, 1.65vw, 1.5rem); font-weight: 650; text-align: center; }
 .header-actions { display: flex; flex-wrap: wrap; align-items: center; justify-content: flex-end; gap: 8px 12px; }
+.browser-actions { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 8px; }
 .save-status { color: #d3e6ee; font-size: .85rem; text-align: right; }
 .save-status::before {
   content: "";
@@ -198,7 +199,7 @@ body[data-resizing-series] { cursor: row-resize; user-select: none; }
 .button-accent { background: #38281d; border-color: #935321; color: var(--accent-text); }
 .button-accent:hover:enabled { background: #4a2d18; border-color: var(--accent); }
 .exit-button, .view-button { background: #00334b; border-color: #638798; white-space: nowrap; }
-.exit-button:hover:enabled, .view-button:hover { background: #084f6c; border-color: #b7cfda; }
+.exit-button:hover:enabled, .view-button:hover:enabled { background: #084f6c; border-color: #b7cfda; }
 .view-button { display: inline-flex; align-items: center; text-decoration: none; }
 .chart-panel { min-width: 0; overflow: hidden; }
 .chart-header { padding: 14px 15px 11px; display: flex; align-items: center; justify-content: space-between; gap: 10px; }

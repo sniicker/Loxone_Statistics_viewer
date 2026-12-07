@@ -1,5 +1,5 @@
 param(
-    [string] $OutputPath = (Join-Path $PSScriptRoot 'Bitfux CSV-Statistikviewer.exe')
+    [string] $OutputPath = (Join-Path $PSScriptRoot 'Bitfux_CSV-Statistikviewer.exe')
 )
 
 $ErrorActionPreference = 'Stop'
@@ -34,6 +34,8 @@ foreach ($name in @('index.html', 'style.css', 'parser.js', 'chart.js', 'app.js'
 }
 
 $logoRoot = Join-Path $PSScriptRoot 'Logo'
+$appIcon = Join-Path $logoRoot 'Bitfux.ico'
+$options += "/win32icon:$appIcon"
 foreach ($name in @('bitfux_logo.png', 'Favicon_16x16.png', 'Favicon_32x32.png')) {
     $asset = Join-Path $logoRoot $name
     if (!(Test-Path -LiteralPath $asset -PathType Leaf)) {

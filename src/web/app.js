@@ -5,6 +5,7 @@ const fileInput = byId("import-files");
 const importZone = byId("import-zone");
 const importStatus = byId("import-status");
 const saveStatus = byId("save-status");
+const openStorage = byId("open-storage");
 const openView = byId("open-view");
 const numberedPath = /^\/ansicht\/(\d+)$/.exec(location.pathname);
 const viewNumber = numberedPath ? Number(numberedPath[1]) : location.pathname === "/vergleich" ? 2 : 1;
@@ -750,6 +751,17 @@ window.addEventListener("pagehide", () => {
 });
 window.addEventListener("pageshow", connectTab);
 if (viewNumber !== 1) document.title = "bitfux · Ansicht " + viewNumber;
+openStorage.addEventListener("click", async () => {
+  openStorage.disabled = true;
+  try {
+    const response = await fetch("/open-storage", { method: "POST" });
+    if (!response.ok) throw new Error("HTTP " + response.status);
+  } catch (error) {
+    reportSave("Der Speicherort konnte nicht geöffnet werden (" + error.message + ").", true);
+  } finally {
+    openStorage.disabled = false;
+  }
+});
 openView.addEventListener("click", async () => {
   const tab = window.open("about:blank", "_blank");
   if (!tab) {

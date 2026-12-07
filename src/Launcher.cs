@@ -73,6 +73,7 @@ internal static class Launcher
             using (var server = new LocalServer(statePath,
                 delegate { ui.Post(delegate { Application.ExitThread(); }, null); }))
             using (var menu = new ContextMenuStrip())
+            using (var appIcon = Icon.ExtractAssociatedIcon(Application.ExecutablePath))
             using (var tray = new NotifyIcon())
             {
                 Action open = delegate
@@ -83,7 +84,7 @@ internal static class Launcher
                 menu.Items.Add("Im Browser öffnen", null, delegate { open(); });
                 menu.Items.Add("Beenden", null, delegate { Application.ExitThread(); });
 
-                tray.Icon = SystemIcons.Application;
+                tray.Icon = appIcon ?? SystemIcons.Application;
                 tray.Text = AppName;
                 tray.ContextMenuStrip = menu;
                 tray.DoubleClick += delegate { open(); };
@@ -351,6 +352,17 @@ internal sealed class LocalServer : IDisposable
 
     private void Respond(Request request, Stream input, Stream output)
     {
+        if (request.Path == "/open-storage")
+        {
+            if (request.Method != "POST")
+                throw new HttpError("405 Method Not Allowed");
+            if (request.Header("Origin") != Origin || request.Header("Sec-Fetch-Site") != "same-origin")
+                throw new HttpError("403 Forbidden");
+            OpenStorageFolder();
+            Send(output, "204 No Content", "text/plain", new byte[0]);
+            return;
+        }
+
         if (request.Path == "/shutdown")
         {
             if (request.Method != "POST")
@@ -429,6 +441,22 @@ internal sealed class LocalServer : IDisposable
             throw new HttpError("404 Not Found");
 
         Send(output, "200 OK", asset.ContentType, asset.Data, request.Method == "HEAD");
+    }
+
+    private void OpenStorageFolder()
+    {
+        Directory.CreateDirectory(stateDirectory);
+        string explorer = Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.Windows), "explorer.exe");
+        try
+        {
+            using (Process.Start(new ProcessStartInfo(explorer, "\"" + stateDirectory + "\"") { UseShellExecute = false }))
+            {
+            }
+        }
+        catch (System.ComponentModel.Win32Exception)
+        {
+            throw new HttpError("500 Internal Server Error");
+        }
     }
 
     private static bool TryViewNumber(string path, string prefix, out int number)

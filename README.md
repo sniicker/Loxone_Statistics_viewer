@@ -36,7 +36,9 @@ Der Bitfux CSV-Statistikviewer zeigt exportierte Loxone-Statistiken als interakt
 
 ## Lokaler Speicher
 
-Der Viewer speichert importierte Messreihen und Ansichtseinstellungen auf deinem PC und lädt sie beim nächsten Start wieder. Mit **Importe entfernen** löschst du die Messreihen aus der aktuellen Ansicht. Über **App beenden** schließt du die Windows-Anwendung.
+Der Viewer speichert importierte Messreihen und Ansichtseinstellungen auf deinem PC und lädt sie beim nächsten Start wieder. **Speicherort öffnen** zeigt den lokalen Ordner im Windows-Explorer. Mit **Importe entfernen** löschst du die Messreihen aus der aktuellen Ansicht.
+
+Mit **App beenden** schließt du die Windows-Anwendung. Wenn du den letzten Viewer-Tab im Browser schließt, beendet sich die Anwendung nach etwa fünf Sekunden automatisch.
 
 ## Lizenz
 
