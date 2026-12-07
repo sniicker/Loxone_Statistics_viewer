@@ -1,6 +1,11 @@
-# Bitfux CSV-Statistikviewer
+# Bitfux CSV-Statistikviewer für Loxone
 
-Der Bitfux CSV-Statistikviewer zeigt exportierte Loxone-Statistiken als interaktive Zeitdiagramme. Wenn dir nach dem Update auf Loxone App v17 die bisherige Statistikansicht fehlt, kannst du deine aufgezeichneten Messwerte als CSV aus Loxone Config exportieren und unter Windows im Viewer auswerten.
+Zeige und vergleiche Loxone-Statistiken aus CSV-Dateien lokal unter Windows und macOS. Der Viewer stellt deine Messwerte als interaktive Zeitdiagramme dar. Wenn dir nach dem Update auf Loxone App v17 die bisherige Statistikansicht fehlt, kannst du die aufgezeichneten Werte aus Loxone Config exportieren und im Viewer öffnen.
+
+## Download
+
+- [Windows – EXE herunterladen](https://github.com/sniicker/Loxone_Statistics_viewer/releases/latest/download/Bitfux_CSV-Statistikviewer.exe)
+- [macOS – Universal-App als ZIP herunterladen](https://github.com/sniicker/Loxone_Statistics_viewer/releases/latest/download/Bitfux_CSV-Statistikviewer_macOS-universal.zip) (macOS 14 oder neuer, Apple-Chip und Intel)
 
 ![Übersicht des Viewers mit Messreihen, Zeitdiagramm und Kennzahlen](docs/screenshots/uebersicht.png)
 
@@ -16,7 +21,7 @@ Der Bitfux CSV-Statistikviewer zeigt exportierte Loxone-Statistiken als interakt
 
 ## Viewer starten und CSV importieren
 
-1. Lade die EXE aus dem [aktuellen GitHub-Release](https://github.com/sniicker/Loxone_Statistics_viewer/releases/latest) herunter und starte sie unter Windows. Die Oberfläche öffnet sich im Standardbrowser.
+1. Starte unter Windows die EXE. Entpacke unter macOS das ZIP und öffne die App im Finder. Die Oberfläche öffnet sich im Standardbrowser.
 2. Klicke auf **CSV-Dateien importieren** und wähle eine oder mehrere exportierte Dateien. Du kannst sie auch direkt auf die Importfläche ziehen.
 3. Unter **Messreihen** bestimmst du mit den Häkchen, welche Kurven sichtbar sind. Über das Farbfeld änderst du die Kurvenfarbe, über das Stiftsymbol den Anzeigenamen.
 
@@ -42,9 +47,7 @@ Mit **App beenden** schließt du die Windows-Anwendung. Wenn du den letzten View
 
 ## macOS
 
-Lade das ZIP aus dem [macOS-Release](https://github.com/sniicker/Loxone_Statistics_viewer/releases/tag/v1.0.2-macos) herunter, entpacke es und öffne die App im Finder.
-
-Die Universal-App ist für macOS 14 (Sonoma) und neuer auf Macs mit Apple-Chip oder Intel-Prozessor ausgelegt. Sie öffnet beim Start den Standardbrowser. **Speicherort öffnen** zeigt die lokalen Daten unter `~/Library/Application Support/Bitfux CSV-Statistikviewer` im Finder.
+**Speicherort öffnen** zeigt die lokalen Daten unter `~/Library/Application Support/Bitfux CSV-Statistikviewer` im Finder.
 
 Auf einem Mac mit .NET 10 SDK, Xcode Command Line Tools und Python 3 erstellt `bash build-macos.sh` das ZIP mit der App unter `outputs/macos`. Der Build ist ad hoc signiert. Für die öffentliche Verteilung ohne die entsprechende Gatekeeper-Warnung sind eine Developer-ID-Signatur und Apple-Notarisierung erforderlich.
 
